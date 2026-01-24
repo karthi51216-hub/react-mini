@@ -1,9 +1,7 @@
 import React from 'react';
-import { useCounter } from './countercontext';
 import { useLanguage } from './languagecontext';
 
-function CounterDisplay() {
-  const { count } = useCounter();
+function CounterDisplay({ count }) {
   const { translations } = useLanguage();
   return <h3>{translations.counter} {count}</h3>;
 }

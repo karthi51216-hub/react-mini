@@ -4,20 +4,23 @@ import viteLogo from '/vite.svg';
 import './App.css';
 import { useTheme } from './components/themcontext';
 import { useAuth } from './components/authcontext';
-import { useCounter } from './components/countercontext';
+import { useCounter } from './components/useCounter';
 import CounterDisplay from './components/CounterDisplay';
 import { useLanguage } from './components/languagecontext';
+import useHover from './components/hooks.jsx/useHover';
+import useMediaQuery from './components/hooks.jsx/useMediaQuery';
 
 function App() {
   const { theme, toggleTheme } = useTheme();
   const { isLoggedIn, login, logout } = useAuth();
-  const { count, increment } = useCounter();
+  const { count, increment, decrement, reset } = useCounter();
   const { language, toggleLanguage, translations } = useLanguage();
-  const [activeTask, setActiveTask] = React.useState(null);
+  const [hoverRef, isHovering] = useHover();
+  const isMobile = useMediaQuery('(max-width: 768px)');
 
   return (
     <div className={theme}>
-      <div>
+       <div>
         <a href="https://vite.dev" target="_blank">
           <img src={viteLogo} className="logo" alt="Vite logo" />
         </a>
@@ -37,12 +40,18 @@ function App() {
           <p>{translations.loginMessage}</p>
           <button onClick={login}>{translations.login}</button>
         </div>
-      )}
+      )} 
       <div>
-        <CounterDisplay />
+        <CounterDisplay count={count} />
         <button onClick={increment}>{translations.increment}</button>
+        <button onClick={decrement}>{translations.decrement || 'Decrement'}</button>
+        <button onClick={reset}>{translations.reset || 'Reset'}</button>
       </div>
-      <button onClick={toggleTheme}>
+      <div ref={hoverRef} style={{ padding: '20px', border: '1px solid black', margin: '10px' }}>
+        Hover me! Is hovering: {isHovering ? 'Yes' : 'No'}
+      </div>
+      <p>Is mobile: {isMobile ? 'Yes' : 'No'}</p>
+       <button onClick={toggleTheme}>
         {translations.switchTheme} {theme === 'light' ? translations.dark : translations.light} {translations.theme}
       </button>
       <button onClick={toggleLanguage}>
@@ -51,7 +60,13 @@ function App() {
       <p className="read-the-docs">
         {translations.readDocs}
       </p>
-    </div>
+
+         
+     </div> 
+  
+
+ 
+  
   );
 }
 
